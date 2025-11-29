@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "yoke"
+dynamic = ["version"]
+description = "Remote-operation gateway for warehouse robots"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "Nahouchi Mohamed" }]
+dependencies = [
+  "fastapi>=0.110",
+  "httpx>=0.27",
+  "msgpack>=1.0",
+  "pydantic>=2.6",
+  "PyJWT>=2.8",
+  "pyyaml>=6.0",
+  "tzdata>=2024.1",
+  "uvicorn[standard]>=0.29",
+  "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.23",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+yoke = "yoke.cli:main"
+
+[tool.hatch.version]
+path = "src/yoke/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/yoke"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
