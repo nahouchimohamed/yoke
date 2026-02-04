@@ -1,0 +1,1 @@
+"""Safety stack for yoke."""
