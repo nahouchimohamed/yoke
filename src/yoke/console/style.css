@@ -1,0 +1,5 @@
+body { font-family: Georgia, serif; margin: 2rem; background: #f3efe6; color: #1a1a1a; }
+header { display: flex; gap: 1rem; align-items: baseline; }
+.banner { padding: 0.25rem 0.75rem; background: #ddd; }
+button { margin-right: 0.5rem; }
+pre { background: #fff; padding: 1rem; max-height: 40vh; overflow: auto; }
