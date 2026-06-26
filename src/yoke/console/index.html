@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Yoke Console</title>
+  <link rel="stylesheet" href="/console/static/style.css"/>
+</head>
+<body>
+  <header>
+    <h1>Yoke</h1>
+    <div id="safety" class="banner">disconnected</div>
+  </header>
+  <main>
+    <label>Token <input id="token" type="password"/></label>
+    <label>Robot <input id="robot" value="r1"/></label>
+    <button id="claim">Claim</button>
+    <button id="estop">E-Stop</button>
+    <pre id="log"></pre>
+  </main>
+  <script src="/console/static/console.js"></script>
+</body>
+</html>
