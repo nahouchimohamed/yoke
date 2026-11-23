@@ -16,3 +16,6 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check src tests
       - run: pytest -q
+
+      - run: pytest -q --cov=yoke --cov-report=term-missing || pytest -q
+      - run: docker compose config
