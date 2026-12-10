@@ -16,7 +16,7 @@ def test_control_loop_shapes():
     hello = Hello(
         robot_id="r1",
         capabilities=Capabilities(base=True, arm=True),
-        workspace_box=Box(0, 0, 0, 1, 1, 1),
+        workspace_box=Box(xmin=0,ymin=0,zmin=0,xmax=1,ymax=1,zmax=1),
     )
     conn = reg.add_robot(hello, ws=None, codec="json")
     session = Session.create("alice", "r1", "site-a", clock.now_ns())
