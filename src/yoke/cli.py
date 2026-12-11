@@ -77,6 +77,20 @@ def cmd_sim_robot(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_loadtest(args: argparse.Namespace) -> int:
+    from yoke.loadtest import main_json
+
+    print(
+        main_json(
+            robots=args.robots,
+            operators=args.operators,
+            duration_s=args.duration,
+            profile=args.profile,
+        )
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="yoke")
     parser.add_argument("--version", action="version", version=__version__)
@@ -99,6 +113,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--url", default="ws://127.0.0.1:8080/ws/robot")
     p.add_argument("--robot-id", default="r1")
     p.set_defaults(func=cmd_sim_robot)
+
+    p = sub.add_parser("loadtest")
+    p.add_argument("--robots", type=int, default=10)
+    p.add_argument("--operators", type=int, default=10)
+    p.add_argument("--duration", type=float, default=5.0)
+    p.add_argument("--profile", default="lte", choices=["wifi", "lte", "lossy"])
+    p.set_defaults(func=cmd_loadtest)
 
     args = parser.parse_args(argv)
     return args.func(args)
