@@ -35,6 +35,4 @@ class Metrics:
         for k, v in self.gauges.items():
             lines.append(f"# TYPE {k} gauge")
             lines.append(f"{k} {v}")
-        return "
-".join(lines) + "
-"
+        return "\n".join(lines) + "\n"
